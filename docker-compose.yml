@@ -1,0 +1,33 @@
+services:
+  installerinfocomreunion:
+    build: 
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        env: dev
+    container_name: "installerinfocomreunion"
+    image: installerinfocomreunion:latest
+    restart: unless-stopped
+    tty: true
+    hostname: installerinfocomreunion
+    environment:
+      TZ: "Indian/Reunion"
+      NO_PROXY: "172.16.238.1"
+      no_proxy: "172.16.238.1"
+      http_proxy: ""
+      https_proxy: ""
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+    ports:
+      - 10888:80
+#    links:
+#      - mysqlwp
+#      - powerredapp
+#    networks:
+#      - frontend
+    privileged: true
+    volumes:
+        - type: bind
+          source: /home/sebastien/installerinfocomreunion/workdock
+          target: /home/sebastien/installerinfocomreunion/installerinfocomreunion/work
+

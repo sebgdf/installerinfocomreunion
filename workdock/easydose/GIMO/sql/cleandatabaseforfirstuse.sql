@@ -1,0 +1,13 @@
+DELETE FROM region_dose;
+DELETE FROM detail_dose;
+DELETE FROM dose;
+DELETE FROM esr;
+DELETE FROM examen;
+DELETE FROM region;
+DELETE FROM note;
+DELETE FROM epingle;
+DELETE FROM patient;
+UPDATE etablissement SET nom='Cabinet d\'imagerie  GIMO',adresse='Région Ouest, Saint-Gilles Les Hauts , Éperon, Saint-Paul et le Port.',addrlogo='assets/uploads/image2/gimo.webp';
+DELETE FROM user_user_group WHERE user_id NOT IN (1,2,3,71);
+DELETE FROM user_action WHERE createur NOT IN (1,2,3,71);
+DELETE FROM user_user WHERE id NOT IN (1,2,3,71);

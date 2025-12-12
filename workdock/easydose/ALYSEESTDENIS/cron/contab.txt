@@ -1,0 +1,39 @@
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+59 */12 * * * curl http://localhost/setStatistiques > /dev/null
+*/30 * * * * curl http://localhost/insertNbAlertByProtocole > /dev/null
+*/30 * * * * curl http://localhost/insertPyramideAge > /dev/null
+*/30 * * * * curl http://localhost/insertPyramideAgePediatrie > /dev/null
+*/30 * * * * curl http://localhost/insertPyramideAgeAdulte > /dev/null
+#* * * * * curl http://localhost/insertPourDeptNrdMod > /dev/null
+*/30 * * * * curl http://localhost/insertprotocoleList > /dev/null
+#* * * * * curl http://localhost/insertstatMoNrdByProto > /dev/null
+*/30 * * * * curl http://localhost/insertstatMoNrd > /dev/null
+*/30 * * * * curl http://localhost/insertPourDeptNrdMod/ALL/true > /dev/null
+*/30 * * * * curl http://localhost/insertPourDeptNrdMod/ADULTE/false > /dev/null
+*/30 * * * * curl http://localhost/insertPourDeptNrdMod/PEDIATRIE/false > /dev/null
+
+*/30 * * * * curl http://localhost/insertstatMoNrdByProto/PEDIATRIE/true > /dev/null
+*/30 * * * * curl http://localhost/insertstatMoNrdByProto/ADULTE/false > /dev/null
+*/2 * * * * /home/sebastien/synck.sh > /dev/null
+#*/2 * * * * curl https://www.tamara.totalenergies.re/app.php/testsap > /dev/null

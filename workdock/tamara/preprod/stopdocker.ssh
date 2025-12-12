@@ -1,0 +1,3 @@
+cd /home/sebastien/tamara/tamaraapp/ && docker compose down
+
+exit $?
